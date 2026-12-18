@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BUS QUEUE — World Expo Trip</title>
+<style>
+:root{--ink:#f6f7ff;--muted:#9aa5c5;--bg:#090d1b;--panel:#141b31;--panel2:#1b2542;--line:#303c60;--pink:#ff4f9a;--cyan:#55d8e8;--gold:#ffc96b;--green:#49d6a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#27345f 0,#090d1b 55%);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+header{padding:19px 18px;border-bottom:1px solid #ffffff16;background:#080c19aa;position:sticky;top:0;z-index:3;backdrop-filter:blur(12px)}
+.nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}.logo{font-weight:1000;letter-spacing:2px;font-size:19px}.logo b{color:var(--pink)}.admin{background:#ffffff10;color:#dfe5ff;border:1px solid #ffffff25;border-radius:99px;padding:9px 13px;font-weight:700}
+main{max-width:1100px;margin:auto;padding:28px 16px 60px}.hero{text-align:center;padding:34px 12px 28px}.eyebrow{color:var(--cyan);letter-spacing:3px;font-size:11px;font-weight:900}.hero h1{font-size:clamp(30px,7vw,58px);line-height:1.08;margin:12px 0 10px;letter-spacing:-1.5px}.hero h1 span{color:var(--pink)}.hero p{color:var(--muted);margin:0}.eventline{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:20px}.pill{border:1px solid #ffffff20;background:#ffffff0b;border-radius:99px;padding:8px 13px;font-size:12px;color:#dfe5ff}
+.card{background:linear-gradient(145deg,#171f39,#10172b);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 50px #0004}
+.wait{max-width:680px;margin:0 auto 20px;text-align:center}.wait h2{margin:4px 0 7px;font-size:22px}.wait p{color:var(--muted);font-size:13px}.clock{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:22px 0}.timebox{background:#0b1122;border:1px solid #303d62;border-radius:14px;padding:14px 5px}.timebox strong{display:block;font-size:clamp(25px,6vw,38px);font-variant-numeric:tabular-nums}.timebox small{color:var(--muted);font-size:11px}.mainbtn{border:0;border-radius:13px;padding:15px 22px;background:linear-gradient(90deg,var(--pink),#a95cff);color:white;font-weight:900;font-size:15px;width:min(100%,360px);cursor:pointer;box-shadow:0 8px 25px #ff4f9a35}.mainbtn:disabled{background:#343c54;color:#8d96ad;box-shadow:none;cursor:not-allowed}.hint{font-size:11px;color:var(--muted);margin-top:12px}
+.booking{display:none}.booking.show{display:block}.floor-tabs{display:flex;gap:9px;margin:16px 0}.floor-tab{border:1px solid var(--line);background:#0e1529;color:#aeb9d8;padding:11px 17px;border-radius:12px;font-weight:800;cursor:pointer}.floor-tab.active{background:var(--pink);border-color:var(--pink);color:white}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin:10px 0 18px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}.free{background:#273b65;border:1px solid #6784c4}.sel{background:var(--pink)}.booked{background:#555d70}
+.busmap{max-width:720px;margin:auto;border:2px solid #39486e;border-radius:35px 35px 22px 22px;padding:17px;background:#0b1224}.front{margin:0 auto 15px;width:110px;text-align:center;color:#91a3d1;font-size:10px;border-radius:20px;background:#1d2c4c;padding:8px}
+.seatgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.seat{min-height:48px;border:1px solid #6784c4;background:#26395f;color:#e9efff;border-radius:10px;font-weight:900;cursor:pointer;font-size:12px}.seat small{display:block;font-size:9px;font-weight:500;color:#b9c8ed}.seat.selected{background:var(--pink);border-color:#ff9bc5;color:white}.seat.taken{background:#42495a;border-color:#596176;color:#9ba2b2;cursor:not-allowed}
+.lower-layout{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tablebox{border:1px dashed #7181ac;border-radius:17px;padding:13px;text-align:center}.tablebox h3{font-size:13px;color:var(--gold);margin:0 0 10px}.sofa{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.seat.sofa-seat{min-height:48px}
+.floor-note{text-align:center;color:var(--muted);font-size:11px;margin-top:12px}
+.grid-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(250px,.7fr);gap:16px;margin-top:16px}.summary h3{margin:0 0 6px}.chosenlist{background:#0b1224;border:1px solid var(--line);border-radius:13px;padding:13px;min-height:76px;color:#dce4ff;font-size:13px;margin:14px 0}.rowline{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);font-size:13px}.input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1224;color:white;font:inherit;margin-top:6px}.field{display:block;color:#aeb9d8;font-size:12px;margin:12px 0}
+.adminpanel{display:none;max-width:680px;margin:0 auto 18px}.adminpanel.show{display:block}.adminpanel h3{margin-top:0}.adminrow{display:flex;gap:10px;flex-wrap:wrap}.adminrow>*{flex:1;min-width:140px}.smallbtn{border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:#202b49;color:white;font-weight:800;cursor:pointer}.smallbtn.pink{background:#a92e69;border-color:#d84b91}.smallbtn.green{background:#17664f;border-color:#258c6d}
+.overlay{display:none;position:fixed;inset:0;background:#030611dc;z-index:9;align-items:center;justify-content:center;padding:16px}.overlay.show{display:flex}.dialog{width:min(440px,100%);background:#151e36;border:1px solid #455477;border-radius:20px;padding:22px}.dialog h2{margin:0 0 6px}.dialog p{color:var(--muted);font-size:12px}.dialog .actions{display:flex;gap:8px}.dialog .actions button{flex:1}
+footer{text-align:center;color:#7582a5;font-size:11px;padding:20px}
+@media(max-width:760px){.grid-layout{grid-template-columns:1fr}.summary{order:-1}.card{padding:16px}.seatgrid{gap:6px}.seat{min-height:43px;font-size:11px}.lower-layout{gap:8px}.busmap{padding:12px}.hero{padding-top:25px}}
+</style></head>
+<body>
+<header><div class="nav"><div class="logo">BUS <b>QUEUE</b></div><button class="admin" id="adminOpen">ADMIN ⚙</button></div></header>
+<main>
+<section class="hero"><div class="eyebrow">SPECIAL TRIP · 2026</div><h1>WORLD EXPO <span>TRIP</span></h1><p>ระบบจองที่นั่งรถบัส · เลือกที่นั่งที่ใช่ ก่อนเต็ม!</p><div class="eventline"><span class="pill">📅 19 ธันวาคม 2569</span><span class="pill">🚌 40 SEATS</span><span class="pill">🎟️ SEAT BOOKING</span></div></section>
+<section class="card wait" id="waiting">
+ <div class="eyebrow">ONLINE TICKET QUEUE</div><h2 id="waitTitle">กำลังรอเวลาเปิดจอง</h2><p id="waitDesc">เตรียมตัวให้พร้อม แล้วกดเข้าจองเมื่อถึงเวลา</p>
+ <div class="clock"><div class="timebox"><strong id="dd">--</strong><small>วัน</small></div><div class="timebox"><strong id="hh">--</strong><small>ชั่วโมง</small></div><div class="timebox"><strong id="mm">--</strong><small>นาที</small></div><div class="timebox"><strong id="ss">--</strong><small>วินาที</small></div></div>
+ <button class="mainbtn" id="enter" disabled>ยังไม่เปิดให้จอง</button><div class="hint" id="waitHint">เวลาเปิดจองจะประกาศโดยแอดมิน</div>
+</section>
+<section class="card adminpanel" id="adminPanel"><h3>ตั้งค่าระบบจอง · ADMIN</h3><p class="hint">กำหนดเวลาเปิดจอง หรือเปิด/ปิดระบบได้จากหน้านี้</p>
+ <label class="field">วันและเวลาเปิดจอง<input class="input" id="openAt" type="datetime-local"></label>
+ <div class="adminrow"><button class="smallbtn pink" id="saveTime">บันทึกเวลา</button><button class="smallbtn green" id="openNow">เปิดจองทันที</button><button class="smallbtn" id="closeSales">ปิดรับจอง</button></div>
+ <p class="hint" id="adminStatus"></p>
+ <div class="rowline"><span>ยอดจองทั้งหมด</span><b id="adminCount">0 / 40</b></div>
+ <button class="smallbtn" id="exportCsv">ดาวน์โหลดรายชื่อการจอง CSV</button>
+</section>
+<section class="booking" id="booking">
+ <div class="grid-layout">
+  <section class="card"><div class="eyebrow">PICK YOUR SEAT</div><h2 style="margin:6px 0">เลือกที่นั่งของคุณ</h2><div class="hint">แตะที่นั่งว่างเพื่อเลือก · เลือกได้หลายที่นั่ง</div>
+   <div class="floor-tabs"><button class="floor-tab active" data-floor="upper">ชั้น 2 · 32 ที่</button><button class="floor-tab" data-floor="lower">ชั้น 1 · 8 ที่</button></div>
+   <div class="legend"><span><i class="free"></i>ว่าง</span><span><i class="sel"></i>กำลังเลือก</span><span><i class="booked"></i>จองแล้ว</span></div>
+   <div class="busmap"><div class="front">ด้านหน้ารถ ↑</div><div id="seatArea"></div><div class="floor-note">ด้านท้ายรถ ↓</div></div>
+  </section>
+  <aside class="card summary"><h3>สรุปรายการจอง</h3><div class="hint">ตรวจสอบที่นั่งก่อนยืนยัน</div><div class="chosenlist" id="chosenList">ยังไม่ได้เลือกที่นั่ง</div><div class="rowline"><span>จำนวนที่นั่ง</span><b id="seatCount">0</b></div>
+   <label class="field">ชื่อ-นามสกุล<input class="input" id="guestName" placeholder="ชื่อผู้จอง"></label>
+   <label class="field">ห้องเรียน / กลุ่ม<input class="input" id="guestRoom" placeholder="เช่น ม.2/2"></label>
+   <label class="field">เบอร์ติดต่อ (ถ้ามี)<input class="input" id="guestPhone" placeholder="เบอร์โทรศัพท์"></label>
+   <button class="mainbtn" id="confirm" disabled>ยืนยันการจอง</button><div class="hint">เมื่อยืนยันแล้ว ที่นั่งจะถูกทำเครื่องหมายว่าจองแล้วในอุปกรณ์นี้</div>
+  </aside>
+ </div>
+</section>
+<footer>BUS QUEUE · WORLD EXPO TRIP · 19.12.2026</footer>
+</main>
+<div class="overlay" id="adminLogin"><div class="dialog"><h2>เข้าสู่ระบบแอดมิน</h2><p>ใส่รหัสผ่านเพื่อจัดการเวลาเปิดจอง</p><input class="input" id="adminPass" type="password" placeholder="รหัสผ่านแอดมิน"><div class="actions"><button class="smallbtn" id="loginCancel">ยกเลิก</button><button class="smallbtn pink" id="loginGo">เข้าสู่ระบบ</button></div><p class="hint">รหัสเริ่มต้น: 2468 (เปลี่ยนได้ในโค้ดก่อนนำขึ้นเว็บจริง)</p></div></div>
+<div class="overlay" id="success"><div class="dialog"><div class="eyebrow">BOOKING CONFIRMED</div><h2>จองที่นั่งสำเร็จ! 🎉</h2><p id="successText"></p><button class="mainbtn" id="successClose">เรียบร้อย</button></div></div>
+<script>
+const STORE='busqueue_worldexpo_demo_v1';
+const ADMIN_PASS='2468';
+let data=JSON.parse(localStorage.getItem(STORE)||'null')||{openAt:null,mode:'scheduled',bookings:{}};
+let floor='upper',chosen=new Set();
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(STORE,JSON.stringify(data))}
+function allSeats(){return [...Array.from({length:32},(_,i)=>'U'+String(i+1).padStart(2,'0')),...Array.from({length:8},(_,i)=>'L'+String(i+1).padStart(2,'0'))]}
+function seatLabel(id){return id[0]==='U'?'ชั้น 2 · '+id.slice(1):'ชั้น 1 · '+(id.slice(1,2)==='1'||id.slice(1,2)==='2'?'โต๊ะ A':'โต๊ะ B')+' · '+id.slice(1)}
+function isOpen(){if(data.mode==='open')return true;if(data.mode==='closed')return false;return !!data.openAt&&Date.now()>=new Date(data.openAt).getTime()}
+function renderSeats(){
+ const area=$('seatArea');area.innerHTML='';
+ if(floor==='upper'){
+  const g=document.createElement('div');g.className='seatgrid';
+  for(let row=0;row<8;row++)for(let col=0;col<4;col++){let n=row*4+col+1;g.appendChild(makeSeat('U'+String(n).padStart(2,'0')))}
+  area.appendChild(g);
+ }else{
+  const wrap=document.createElement('div');wrap.className='lower-layout';
+  for(let t=0;t<2;t++){let box=document.createElement('div');box.className='tablebox';let h=document.createElement('h3');h.textContent='โต๊ะ '+(t===0?'A':'B')+' · โซฟา';box.appendChild(h);let sofa=document.createElement('div');sofa.className='sofa';for(let j=1;j<=4;j++)sofa.appendChild(makeSeat('L'+(t*4+j)));box.appendChild(sofa);wrap.appendChild(box)}
+  area.appendChild(wrap);
+ }
+ updateSummary();
+}
+function makeSeat(id){let b=document.createElement('button');b.className='seat';b.innerHTML=id+'<small>'+(id[0]==='U'?'เบาะ':'โซฟา')+'</small>';if(data.bookings[id]){b.classList.add('taken');b.disabled=true;b.title='จองแล้ว'}else if(chosen.has(id))b.classList.add('selected');b.onclick=()=>{chosen.has(id)?chosen.delete(id):chosen.add(id);renderSeats()};return b}
+function updateSummary(){$('chosenList').textContent=chosen.size?[...chosen].sort().map(seatLabel).join(' · '):'ยังไม่ได้เลือกที่นั่ง';$('seatCount').textContent=chosen.size+' ที่';$('confirm').disabled=!chosen.size}
+function updateAdmin(){let count=Object.keys(data.bookings).length;$('adminCount').textContent=count+' / 40';$('adminStatus').textContent='สถานะ: '+(data.mode==='open'?'เปิดจองทันที':data.mode==='closed'?'ปิดรับจอง':data.openAt?'ตั้งเวลาเปิด '+new Date(data.openAt).toLocaleString('th-TH'):'ยังไม่ได้ตั้งเวลา')}
+function updateGate(){
+ let open=isOpen(),waiting=$('waiting'),booking=$('booking');
+ $('enter').disabled=!open;$('enter').textContent=open?'เข้าสู่หน้าจองที่นั่ง':'ยังไม่เปิดให้จอง';
+ $('waitTitle').textContent=open?'เปิดจองแล้ว!':'กำลังรอเวลาเปิดจอง';
+ $('waitDesc').textContent=open?'ระบบพร้อมแล้ว เลือกที่นั่งที่ต้องการได้เลย':'เตรียมตัวให้พร้อม แล้วกดเข้าจองเมื่อถึงเวลา';
+ $('waitHint').textContent=data.mode==='closed'?'ขณะนี้ปิดรับจอง':data.mode==='open'?'แอดมินเปิดระบบจองแล้ว':data.openAt?'กำหนดเปิด '+new Date(data.openAt).toLocaleString('th-TH'):'รอแอดมินกำหนดเวลา';
+ let target=data.openAt?new Date(data.openAt).getTime():0,remain=Math.max(0,target-Date.now());
+ if(open||!target){['dd','hh','mm','ss'].forEach(x=>$(x).textContent=open?'00':'--')}else{$('dd').textContent=String(Math.floor(remain/86400000)).padStart(2,'0');$('hh').textContent=String(Math.floor(remain%86400000/3600000)).padStart(2,'0');$('mm').textContent=String(Math.floor(remain%3600000/60000)).padStart(2,'0');$('ss').textContent=String(Math.floor(remain%60000/1000)).padStart(2,'0')}
+ if(!open)booking.classList.remove('show');
+}
+document.querySelectorAll('.floor-tab').forEach(b=>b.onclick=()=>{floor=b.dataset.floor;chosen.clear();document.querySelectorAll('.floor-tab').forEach(x=>x.classList.toggle('active',x===b));renderSeats()});
+$('enter').onclick=()=>{if(isOpen()){$('booking').classList.add('show');renderSeats();$('booking').scrollIntoView({behavior:'smooth'})}};
+$('confirm').onclick=()=>{
+ if(!isOpen()){alert('ระบบยังไม่เปิดหรือปิดรับจองแล้ว');return}
+ let name=$('guestName').value.trim(),room=$('guestRoom').value.trim();
+ if(!name||!room){alert('กรุณากรอกชื่อและห้องเรียน');return}
+ if([...chosen].some(id=>data.bookings[id])){alert('มีคนจองที่นั่งบางส่วนแล้ว กรุณาเลือกใหม่');chosen.clear();renderSeats();return}
+ let ref='EXPO-'+Math.random().toString(36).slice(2,7).toUpperCase();
+ [...chosen].forEach(id=>data.bookings[id]={name,room,phone:$('guestPhone').value.trim(),ref,time:new Date().toISOString()});
+ save();$('successText').textContent='รหัสจอง '+ref+' · '+[...chosen].sort().join(', ');$('success').classList.add('show');chosen.clear();renderSeats();updateAdmin();
+};
+$('successClose').onclick=()=>{$('success').classList.remove('show');$('guestName').value='';$('guestRoom').value='';$('guestPhone').value=''};
+$('adminOpen').onclick=()=>$('adminLogin').classList.add('show');$('loginCancel').onclick=()=>$('adminLogin').classList.remove('show');
+$('loginGo').onclick=()=>{if($('adminPass').value!==ADMIN_PASS){alert('รหัสผ่านไม่ถูกต้อง');return}$('adminLogin').classList.remove('show');$('adminPanel').classList.toggle('show');$('openAt').value=data.openAt||'';updateAdmin();$('adminPanel').scrollIntoView({behavior:'smooth'})};
+$('saveTime').onclick=()=>{if(!$('openAt').value){alert('เลือกวันและเวลาก่อน');return}data.openAt=new Date($('openAt').value).toISOString();data.mode='scheduled';save();updateGate();updateAdmin();alert('บันทึกเวลาเปิดจองแล้ว')};
+$('openNow').onclick=()=>{data.mode='open';save();updateGate();updateAdmin();alert('เปิดระบบจองแล้ว')};
+$('closeSales').onclick=()=>{data.mode='closed';save();updateGate();updateAdmin();alert('ปิดรับจองแล้ว')};
+$('exportCsv').onclick=()=>{let rows=[['Seat','Name','Room','Phone','Booking ref','Time'],...Object.entries(data.bookings).map(([s,b])=>[s,b.name,b.room,b.phone,b.ref,b.time])];let csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='BUS-QUEUE-bookings.csv';a.click();URL.revokeObjectURL(a.href)};
+updateGate();updateAdmin();renderSeats();setInterval(updateGate,1000);
+</script></body></html>
